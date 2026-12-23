@@ -146,6 +146,10 @@ export default defineConfig(({ isPreview, mode }) => {
       entrypoint: '.output/server/worker.mjs',
       compatibilityDate: '2026-07-13',
       compatibilityFlags: ['nodejs_compat'],
+      // This fork is served only on its own domains. Without these, every deploy tries to
+      // turn the public workers.dev addresses back on and stops as a conflict.
+      workersDev: false,
+      previewUrls: false,
       observability: {
         logs: {
           enabled: true,
